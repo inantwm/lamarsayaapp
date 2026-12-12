@@ -83,6 +83,24 @@ footer a{color:#fff}
 .modal.open{display:block}
 .modal img{display:block;margin:0 auto;max-width:min(430px,94vw);width:100%;border-radius:14px}
 .modal .x{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:#0b1b33;color:#fff;font-size:22px;line-height:1;font-weight:800;cursor:pointer;z-index:101;box-shadow:0 8px 22px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-family:inherit}
+
+.timeline{display:flex;flex-direction:column;gap:26px;max-width:860px}
+.tl{display:grid;grid-template-columns:7rem 1fr;gap:24px}
+.tl .when{text-align:right}
+.tl .when time{font-size:14px;font-weight:700}
+.tl .when p{font-size:12px;color:#6b7c94;margin-top:2px}
+.tl .body{position:relative;border-left:1px solid #dbe4f2;padding-left:26px}
+.tl .dot{position:absolute;left:-6.5px;top:5px;width:12px;height:12px;border-radius:50%;background:#c3cede;box-shadow:0 0 0 4px #fff}
+.tl.latest .dot{background:#84cc16}
+.tl .ver{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;background:#eef2f8;color:#5b6b82}
+.tl.latest .ver{background:#ecfccb;color:#3f6212}
+.tl ul{margin:9px 0 0 18px;color:#43536b;font-size:14.5px;line-height:1.65}
+.tl ul li::marker{color:#a8b8cf}
+.tl.latest ul li::marker{color:#84cc16}
+.tl .get{display:inline-block;margin-top:11px;border:1.5px solid #bcd4f7;color:#0d4fa8;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;text-decoration:none;background:#fff}
+.tl .get:hover{background:#eef5ff}
+.tl.latest .get{background:#1668dc;border-color:#1668dc;color:#fff}
+@media(max-width:640px){.tl{grid-template-columns:1fr;gap:8px}.tl .when{text-align:left}.tl .when p{display:inline;margin-left:6px}}
 @media(max-width:900px){
  nav{padding:14px 20px}nav .links a:not(.cta){display:none}
  .hero{grid-template-columns:1fr;padding:42px 22px}h1{font-size:40px}
@@ -119,6 +137,15 @@ footer a{color:#fff}
  .spec{background:#0e1d33;border:1px solid #1e3357}
  .note{background:#2a2110;border-color:#5c4718;color:#f0d9a0}
  .download{background:linear-gradient(135deg,#0d4fa8,#083a7d)}
+ .tl .when p{color:#7e93b5}
+ .tl .body{border-left-color:#2a4066}
+ .tl .dot{background:#4b617f;box-shadow:0 0 0 4px #0a1424}
+ .tl.latest .dot{background:#84cc16}
+ .tl .ver{background:#1a2c47;color:#a9bcd8}
+ .tl.latest .ver{background:rgba(101,163,13,.22);color:#bef264}
+ .tl ul{color:#a9bcd8}
+ .tl .get{background:#101f38;border-color:#2a4a7d;color:#a9cdfb}
+ .tl.latest .get{background:#1668dc;border-color:#1668dc;color:#fff}
 }
 </style>
 </head>
@@ -127,7 +154,7 @@ footer a{color:#fff}
 <nav>
 <img src="assets/icon-512.png" alt="Logo LamarSaya"><b>Lamar<span>Saya</span></b>
 <div class="links">
-<a href="#fitur">Fitur</a><a href="#screenshot">Screenshot</a><a href="#spesifikasi">Spesifikasi</a><a href="#tutorial">Tutorial</a>
+<a href="#fitur">Fitur</a><a href="#screenshot">Screenshot</a><a href="#spesifikasi">Spesifikasi</a><a href="#tutorial">Tutorial</a><a href="#riwayat">Riwayat Versi</a>
 <a class="cta" href="#download">Download APK</a>
 </div>
 </nav>
@@ -138,7 +165,7 @@ footer a{color:#fff}
 <h1>Buat surat lamaran kerja, <i>langsung dari HP.</i></h1>
 <p class="sub">Isi data sekali, pilih template, generate PDF A4, lalu kirim lewat email — lengkap dengan berkas pendukung dalam satu file.</p>
 <div class="btns">
-<a class="dl" href="#download">&#11015;&nbsp; Download APK</a>
+<a class="dl" href="#download">&#11015;&nbsp; Download Latest Version</a>
 <a class="web" href="https://lamarsaya.vercel.app" target="_blank" rel="noopener">Buka Versi Web</a>
 </div>
 <div class="chips"><span class="chip">Versi 1.0.5</span><span class="chip">Android 7.0+ (API 24)</span><span class="chip">Target SDK 34</span><span class="chip">Tanpa iklan</span></div>
@@ -224,11 +251,37 @@ footer a{color:#fff}
 <div class="note"><b>Catatan install:</b> karena APK diunduh di luar Play Store, Android mungkin menampilkan peringatan. Ketuk &ldquo;Tetap install&rdquo; / izinkan &ldquo;Install aplikasi tidak dikenal&rdquo; untuk browser kamu.</div>
 </section>
 
+
+<section id="riwayat" style="padding-top:0">
+<h2>Riwayat versi</h2>
+<p class="lead">Semua versi LamarSaya yang pernah rilis. Tombol download utama selalu versi terbaru — tapi kalau mau pakai versi lama, tinggal pilih di sini.</p>
+<div class="timeline">
+<div class="tl latest">
+<div class="when"><time>12 Des</time><p>2026</p></div>
+<div class="body"><span class="dot"></span><span class="ver">v1.0.5 &bull; Terbaru</span>
+<ul><li>Perbaikan bug</li></ul>
+<a class="get" href="LamarSaya-v1.0.5.apk" download>&#11015;&nbsp; Download v1.0.5</a>
+</div></div>
+<div class="tl">
+<div class="when"><time>12 Des</time><p>2026</p></div>
+<div class="body"><span class="dot"></span><span class="ver">v1.0.4</span>
+<ul><li>Perbaikan bug</li></ul>
+<a class="get" href="LamarSaya-v1.0.4.apk" download>&#11015;&nbsp; Download v1.0.4</a>
+</div></div>
+<div class="tl">
+<div class="when"><time>12 Des</time><p>2026</p></div>
+<div class="body"><span class="dot"></span><span class="ver">v1.0.3</span>
+<ul><li>Rilis awal di landing page</li><li>Buat surat lamaran, generate PDF A4, kirim email — subjek, isi, berkas jadi satu</li></ul>
+<a class="get" href="LamarSaya-v1.0.3.apk" download>&#11015;&nbsp; Download v1.0.3</a>
+</div></div>
+</div>
+</section>
+
 <section id="download" style="padding-top:0">
 <div class="download">
 <h2>Download LamarSaya</h2>
 <p>Versi 1.0.5 untuk Android 7.0 ke atas. Gratis, tanpa iklan, data tersimpan di perangkat kamu sendiri.</p>
-<a class="dlbig" id="apkBtn" href="LamarSaya-v1.0.5.apk" download>&#11015;&nbsp; Download APK v1.0.5</a>
+<a class="dlbig" id="apkBtn" href="LamarSaya-v1.0.5.apk" download>&#11015;&nbsp; Download Latest Version (v1.0.5)</a>
 <div class="dlmeta" id="apkMeta">Update v1.0.5: perbaikan bug &bull; Ukuran file 19,9 MB &bull; Android 7.0+ &bull; gratis, tanpa iklan</div>
 </div>
 </section>
