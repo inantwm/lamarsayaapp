@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>LamarSaya — Download Aplikasi Android</title>
 <meta name="description" content="LamarSaya: buat surat lamaran kerja, generate PDF A4, dan kirim lewat email langsung dari HP Android. Gratis, tanpa iklan.">
 <link rel="icon" href="assets/icon-512.png">
@@ -93,6 +94,32 @@ footer a{color:#fff}
  footer{padding:28px 22px}
 }
 @media(max-width:520px){.steps{grid-template-columns:1fr}.btns a{width:100%;text-align:center}}
+
+@media(prefers-color-scheme:dark){
+ body{background:#0a1424;color:#e8f0fd}
+ .wrap{background:#0a1424}
+ nav{background:rgba(10,20,36,.92);border-bottom-color:#1e3357}
+ nav b span{color:#5ea2ff}
+ nav .links{color:#a9bcd8}
+ nav .links a:hover{color:#5ea2ff}
+ .hero{background:linear-gradient(135deg,#0d1c34,#0a1830)}
+ .badge{background:#17335e;color:#a9cdfb}
+ h1 i{color:#5ea2ff}
+ .sub,.lead,.gsub,.card p,.step p,.shotcard p{color:#a9bcd8}
+ .web{background:#101f38;border-color:#2a4a7d;color:#a9cdfb}
+ .chip{background:#101f38;border-color:#243c63;color:#c9daf4}
+ .bigphone,.gphone{border-color:#000;background:#101f38;box-shadow:0 28px 56px rgba(0,0,0,.55)}
+ .fade{background:linear-gradient(transparent,#101f38 80%)}
+ .float{background:#13253f;border-color:#243c63;color:#e8f0fd;box-shadow:0 16px 34px rgba(0,0,0,.45)}
+ .float small{color:#93a9c9}
+ .shotcard,.card,.step{background:#0e1d33;border-color:#1e3357}
+ .scrop{border-top-color:#1e3357}
+ .scrop::after{background:linear-gradient(transparent,#0e1d33)}
+ .ico{background:#17335e;color:#7db4ff}
+ .spec{background:#0e1d33;border:1px solid #1e3357}
+ .note{background:#2a2110;border-color:#5c4718;color:#f0d9a0}
+ .download{background:linear-gradient(135deg,#0d4fa8,#083a7d)}
+}
 </style>
 </head>
 <body>
