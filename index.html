@@ -101,6 +101,13 @@ footer a{color:#fff}
 .tl .get:hover{background:#eef5ff}
 .tl.latest .get{background:#1668dc;border-color:#1668dc;color:#fff}
 @media(max-width:640px){.tl{grid-template-columns:1fr;gap:8px}.tl .when{text-align:left}.tl .when p{display:inline;margin-left:6px}}
+
+.tlhead{display:flex;align-items:center;gap:22px;margin-bottom:30px}
+.tlhead h2{margin:0;white-space:nowrap}
+.tlhead .line{flex:1;height:1px;background:#dbe4f2}
+.tlhead button{background:none;border:0;font-family:inherit;font-size:17px;font-weight:700;color:#65a30d;cursor:pointer;white-space:nowrap;padding:6px 2px}
+.tlhead button:hover{text-decoration:underline}
+.timeline.collapsed{display:none}
 @media(max-width:900px){
  nav{padding:14px 20px}nav .links a:not(.cta){display:none}
  .hero{grid-template-columns:1fr;padding:42px 22px}h1{font-size:40px}
@@ -146,6 +153,8 @@ footer a{color:#fff}
  .tl ul{color:#a9bcd8}
  .tl .get{background:#101f38;border-color:#2a4a7d;color:#a9cdfb}
  .tl.latest .get{background:#1668dc;border-color:#1668dc;color:#fff}
+ .tlhead .line{background:#2a4066}
+ .tlhead button{color:#bef264}
 }
 </style>
 </head>
@@ -253,9 +262,8 @@ footer a{color:#fff}
 
 
 <section id="riwayat" style="padding-top:0">
-<h2>Riwayat versi</h2>
-<p class="lead">Semua versi LamarSaya yang pernah rilis. Tombol download utama selalu versi terbaru — tapi kalau mau pakai versi lama, tinggal pilih di sini.</p>
-<div class="timeline">
+<div class="tlhead"><h2>Riwayat versi</h2><span class="line"></span><button id="tlToggle" type="button" aria-expanded="false">Lihat semua</button></div>
+<div class="timeline collapsed" id="timeline">
 <div class="tl latest">
 <div class="when"><time>12 Des</time><p>2026</p></div>
 <div class="body"><span class="dot"></span><span class="ver">v1.0.5 &bull; Terbaru</span>
@@ -300,6 +308,8 @@ document.querySelectorAll('[data-full]').forEach(function(el){
 function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('modalX').addEventListener('click',closeModal);
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+var tl=document.getElementById('timeline'),tlBtn=document.getElementById('tlToggle');
+tlBtn.addEventListener('click',function(){var open=tl.classList.toggle('collapsed')===false;tlBtn.textContent=open?'Tutup':'Lihat semua';tlBtn.setAttribute('aria-expanded',open);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
 </script>
 </body>
